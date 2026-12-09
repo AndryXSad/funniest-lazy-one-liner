@@ -18,7 +18,9 @@ JOKE = (
 def main() -> int:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    text = JOKE.strip()
+    # A one-liner must stay on one line: collapse any whitespace (including
+    # newlines) so the entry is a single line even if JOKE is edited later.
+    text = " ".join(JOKE.split())
     if not (1 <= len(text) <= 200):
         print(f"entry is {len(text)} characters, must be 1-200", file=sys.stderr)
         return 1
